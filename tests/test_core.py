@@ -11,7 +11,7 @@ class RecoveryTests(unittest.TestCase):
             job=ScanJob(src,dest,'Fotografías')
             command=build_command(Path('photorec.exe'),job)
             self.assertIn('jpg,enable',command[-1]);self.assertIn('everything,disable',command[-1])
-            self.assertEqual(validate_job(job)[0],src)
+            self.assertEqual(validate_job(job)[0], src.resolve())
     def test_invalid_extension(self):
         with tempfile.TemporaryDirectory() as root:
             p=Path(root);s=p/'not_image.txt';s.write_bytes(b'0'*8192)
